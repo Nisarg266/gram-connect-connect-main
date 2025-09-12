@@ -126,7 +126,24 @@ const translations = {
   'footer.public_schemes': 'सार्वजनिक योजनाएं',
   'footer.manager_login': 'मैनेजर लॉगिन',
   'footer.available_languages': 'उपलब्ध भाषाएं: अंग्रेज़ी, हिंदी, गुजराती',
-  'footer.rights_reserved': 'सभी अधिकार सुरक्षित।'
+  'footer.rights_reserved': 'सभी अधिकार सुरक्षित।',
+    'profile.title': 'प्रोफाइल',
+    'profile.manage': 'अपनी प्रोफ़ाइल जानकारी प्रबंधित करें',
+    'profile.edit': 'प्रोफाइल संपादित करें',
+    'profile.save': 'परिवर्तन सहेजें',
+    'profile.cancel': 'रद्द करें',
+    'profile.saving': 'सहेजा जा रहा है...',
+    'profile.update_success_title': 'प्रोफ़ाइल अपडेट की गई',
+    'profile.update_success_message': 'आपकी प्रोफ़ाइल सफलतापूर्वक अपडेट कर दी गई है।',
+    'profile.personal_info': 'व्यक्तिगत जानकारी',
+    'profile.personal_info_desc': 'अपनी व्यक्तिगत जानकारी और संपर्क विवरण अपडेट करें।',
+    'profile.user_name': 'पूरा नाम',
+    'profile.email': 'ईमेल पता',
+    'profile.phone': 'फ़ोन नंबर',
+    'profile.aadhaar': 'आधार नंबर',
+    'profile.address': 'पता',
+    'profile.change_photo': 'फोटो बदलें'
+
   },
   gu: {
     'nav.home': 'હોમ',
@@ -196,12 +213,17 @@ const translations = {
   'footer.support': 'સહાય',
   'footer.help_center': 'મદદ કેન્દ્ર',
   'footer.contact_us': 'સંપર્ક કરો',
-  'footer.faq': 'પ્રશ્નો',
-  'footer.access': 'પ્રવેશ',
-  'footer.public_schemes': 'જાહેર યોજનાઓ',
-  'footer.manager_login': 'મેનેજર લોગિન',
-  'footer.available_languages': 'ઉપલબ્ધ ભાષાઓ: અંગ્રેજી, હિન્દી, ગુજરાતી',
-  'footer.rights_reserved': 'બધા હક્કો સુરક્ષિત.'
+    'profile.update_success_title': 'પ્રોફાઇલ અપડેટ થઈ ગઈ છે',
+    'profile.update_success_message': 'તમારી પ્રોફાઇલ સફળતાપૂર્વક અપડેટ કરવામાં આવી છે.',
+    'profile.personal_info': 'વ્યક્તિગત માહિતી',
+    'profile.personal_info_desc': 'તમારી વ્યક્તિગત માહિતી અને સંપર્ક વિગતો અપડેટ કરો.',
+    'profile.user_name': 'પૂરું નામ',
+    'profile.email': 'ઇમેઇલ સરનામું',
+    'profile.phone': 'ફોન નંબર',
+    'profile.aadhaar': 'આધાર નંબર',
+    'profile.address': 'સરનામું',
+    'profile.change_photo': 'ફોટો બદલો'
+
   },
 };
 
