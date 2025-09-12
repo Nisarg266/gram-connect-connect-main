@@ -15,6 +15,7 @@ interface SchemeCardProps {
   imageUrl: string;
   onDelete?: (id: string) => void;
   showDelete?: boolean;
+  className?: string;
 }
 
 export const SchemeCard: React.FC<SchemeCardProps> = ({
@@ -28,6 +29,7 @@ export const SchemeCard: React.FC<SchemeCardProps> = ({
   imageUrl,
   onDelete,
   showDelete = false,
+  className = '',
 }) => {
   const { t } = useLanguage();
 
@@ -65,7 +67,7 @@ export const SchemeCard: React.FC<SchemeCardProps> = ({
   };
 
   return (
-    <Card className="group hover:shadow-scheme transition-[var(--transition-smooth)] transform hover:scale-[1.02] bg-gradient-subtle">
+    <Card className={`group hover:shadow-scheme transition-[var(--transition-smooth)] transform hover:scale-[1.02] bg-gradient-subtle ${className}`}>
       <CardHeader className="pb-4">
         <div className="flex items-start justify-between">
           <div className="flex-1">
@@ -128,32 +130,35 @@ export const SchemeCard: React.FC<SchemeCardProps> = ({
         <div className="flex flex-col gap-4 w-full">
           {/* First Row - Apply and Check Eligibility */}
           <div className="grid grid-cols-2 gap-3">
-            <Button 
-              size="default" 
-              className={`h-12 text-base font-medium px-4 border-0 transition-all duration-200 hover:scale-105 ${
-                eligibilityStatus === 'eligible' 
-                  ? 'bg-green-600 hover:bg-green-700 text-white' 
-                  : 'bg-gray-400 text-gray-600 cursor-not-allowed'
-              }`}
-              variant="default"
-              disabled={eligibilityStatus === 'not-eligible'}
-            >
-              {t('scheme.apply')}
-            </Button>
-            <Button 
-              size="default" 
-              className="h-12 text-base font-medium px-4 bg-black text-white hover:bg-black/90 transition-all duration-200 hover:scale-105"
-            >
-              <Eye className="h-4 w-4 mr-2" />
-              {t('scheme.check_eligibility')}
-            </Button>
+            <div className="flex">
+              <div className="group w-full">
+                <Button 
+                  size="lg" 
+                  className={`w-full h-12 text-base font-medium px-4 border-0 transition-all duration-200 bg-green-700 text-white${eligibilityStatus === 'not-eligible' ? ' cursor-not-allowed' : ''} hover:scale-105`}
+                  variant="default"
+                  disabled={eligibilityStatus === 'not-eligible'}
+                  style={{ backgroundColor: '#15803d', color: '#fff', opacity: 1 }}
+                >
+                  {t('scheme.apply')}
+                </Button>
+              </div>
+            </div>
+            <div className="flex">
+              <Button 
+                size="lg" 
+                className="w-full h-12 text-base font-medium px-4 bg-black text-white hover:bg-black/90 transition-all duration-200 hover:scale-105"
+              >
+                <Eye className="h-4 w-4 mr-2" />
+                {t('scheme.check_eligibility')}
+              </Button>
+            </div>
           </div>
           
           {/* Second Row - Learn More */}
           <Button 
             size="default" 
             variant="outline" 
-            className="w-full h-12 text-base font-medium px-4 bg-white text-gray-800 border-gray-300 hover:bg-gray-50 transition-all duration-200 hover:scale-105"
+            className="w-full h-12 text-base font-medium px-4 bg-white text-gray-800 border-gray-300 hover:bg-gray-50 hover:text-blue-600 transition-all duration-200 hover:scale-105"
           >
             <ExternalLink className="h-4 w-4 mr-2" />
             {t('scheme.learn_more')}

@@ -9,6 +9,9 @@ import Schemes from "./pages/Schemes";
 import PublicSchemes from "./pages/PublicSchemes";
 import ManagerLogin from "./pages/ManagerLogin";
 import ManagerDashboard from "./pages/ManagerDashboard";
+import Applications from "./pages/Applications";
+import Grievances from "./pages/Grievances";
+import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +29,9 @@ const App = () => (
             <Route path="/public-schemes" element={<PublicSchemes />} />
             <Route path="/manager/login" element={<ManagerLogin />} />
             <Route path="/manager/dashboard" element={<ManagerDashboard />} />
+            <Route path="/applications" element={<Applications />} />
+            <Route path="/grievances" element={<Grievances />} />
+            <Route path="/profile" element={<Profile />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

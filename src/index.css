@@ -68,7 +68,7 @@ All colors MUST be HSL.
 
     /* Government gradient backgrounds */
     --gradient-primary: linear-gradient(135deg, hsl(213 94% 44%), hsl(213 94% 36%));
-    --gradient-secondary: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 76% 28%));
+    --gradient-secondary: linear-gradient(135deg, hsl(142 76% 36%), hsl(142, 83%, 30%));
     --gradient-hero: linear-gradient(135deg, hsl(213 94% 44%) 0%, hsl(213 94% 36%) 50%, hsl(142 76% 36%) 100%);
     --gradient-subtle: linear-gradient(180deg, hsl(240 60% 99%) 0%, hsl(220 13% 97%) 100%);
 
