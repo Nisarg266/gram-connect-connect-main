@@ -125,15 +125,15 @@ export const SchemeSection: React.FC = () => {
       <div className="container">
           {/* Header */}
           <div className="text-center mb-12" ref={headerRef}>
-            <div className="inline-flex items-center gap-2 bg-primary-muted text-primary px-4 py-2 rounded-full text-sm font-medium mb-4">
+            <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-600 px-4 py-2 rounded-full text-sm font-medium mb-4">
               <Star className="h-4 w-4" />
-              {t('schemes.personalized')}
+              {t('programs.featured')}
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-              {t('schemes.recommended')}
+              {t('programs.featured')}
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              {t('schemes.profile_based')}
+              Discover government programs tailored to your profile and needs
             </p>
           </div>
 
@@ -142,42 +142,42 @@ export const SchemeSection: React.FC = () => {
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input 
-              placeholder={t('search.placeholder')}
+              placeholder={t('common.search')}
               className="pl-10 h-12"
             />
           </div>
           <Select>
             <SelectTrigger className="w-full sm:w-48 h-12">
-              <SelectValue placeholder={t('filter.category')} />
+              <SelectValue placeholder={t('programs.categories')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">{t('filter.all_categories')}</SelectItem>
-              <SelectItem value="agriculture">{t('filter.agriculture')}</SelectItem>
-              <SelectItem value="education">{t('filter.education')}</SelectItem>
-              <SelectItem value="health">{t('filter.health')}</SelectItem>
-              <SelectItem value="employment">{t('filter.employment')}</SelectItem>
-              <SelectItem value="housing">{t('filter.housing')}</SelectItem>
+              <SelectItem value="all">All Categories</SelectItem>
+              <SelectItem value="agriculture">Agriculture</SelectItem>
+              <SelectItem value="education">Education</SelectItem>
+              <SelectItem value="health">Health</SelectItem>
+              <SelectItem value="employment">Employment</SelectItem>
+              <SelectItem value="housing">Housing</SelectItem>
             </SelectContent>
           </Select>
           <Button variant="outline" className="h-12 px-6">
             <Filter className="h-4 w-4 mr-2" />
-            {t('filter.filters')}
+            {t('common.filter')}
           </Button>
         </div>
 
         {/* Eligibility Summary */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 max-w-4xl mx-auto" ref={summaryRef}>
-          <div className="bg-eligible-muted border border-eligible/20 rounded-lg p-4 text-center">
-            <div className="text-2xl font-bold text-eligible mb-1">2</div>
-            <div className="text-sm text-eligible">{t('scheme.eligible')}</div>
+          <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
+            <div className="text-2xl font-bold text-green-600 mb-1">2</div>
+            <div className="text-sm text-green-600">{t('program.status.eligible')}</div>
           </div>
-          <div className="bg-partially-eligible-muted border border-partially-eligible/20 rounded-lg p-4 text-center">
-            <div className="text-2xl font-bold text-partially-eligible mb-1">1</div>
-            <div className="text-sm text-partially-eligible">{t('scheme.partially')}</div>
+          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-center">
+            <div className="text-2xl font-bold text-yellow-600 mb-1">1</div>
+            <div className="text-sm text-yellow-600">{t('program.status.partial')}</div>
           </div>
-          <div className="bg-not-eligible-muted border border-not-eligible/20 rounded-lg p-4 text-center">
-            <div className="text-2xl font-bold text-not-eligible mb-1">1</div>
-            <div className="text-sm text-not-eligible">{t('scheme.not_eligible')}</div>
+          <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
+            <div className="text-2xl font-bold text-red-600 mb-1">1</div>
+            <div className="text-sm text-red-600">{t('program.status.not_eligible')}</div>
           </div>
         </div>
 
@@ -195,7 +195,7 @@ export const SchemeSection: React.FC = () => {
         {/* View All Button */}
         <div className="text-center">
           <Button size="lg" variant="outline" onClick={() => window.location.href = '/schemes'}>
-            {t('schemes.view_all')} {schemes.length + 0} {t('schemes.schemes')}
+            View All {schemes.length + 97} Programs
           </Button>
         </div>
       </div>

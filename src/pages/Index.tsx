@@ -29,42 +29,42 @@ const Index = () => {
       </main>
       
       {/* Footer */}
-      <footer ref={footerRef} className="bg-primary text-primary-foreground py-12">
+      <footer ref={footerRef} className="bg-gray-900 text-white py-12">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
-              <h3 className="font-bold text-lg mb-4">GRAMSEVA</h3>
-              <p className="text-primary-foreground/80 text-sm">
-                {t('footer.empowering')}
+              <h3 className="font-bold text-lg mb-4">{t('brand.name')}</h3>
+              <p className="text-gray-300 text-sm">
+                {t('brand.description')}
               </p>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">{t('footer.quick_links')}</h4>
-              <ul className="space-y-2 text-sm text-primary-foreground/80">
-                <li><a href="/public-schemes" className="hover:text-primary-foreground">{t('footer.view_schemes')}</a></li>
-                <li><a href="/applications" className="hover:text-primary-foreground">{t('footer.track_application')}</a></li>
-                <li><a href="/grievances" className="hover:text-primary-foreground">{t('footer.lodge_complaint')}</a></li>
+              <h4 className="font-semibold mb-4">Quick Links</h4>
+              <ul className="space-y-2 text-sm text-gray-300">
+                <li><a href="/schemes" className="hover:text-white">{t('programs.all')}</a></li>
+                <li><a href="/applications" className="hover:text-white">{t('applications.title')}</a></li>
+                <li><a href="/grievances" className="hover:text-white">{t('support.title')}</a></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">{t('footer.support')}</h4>
-              <ul className="space-y-2 text-sm text-primary-foreground/80">
-                <li><a href="/help" className="hover:text-primary-foreground">{t('footer.help_center')}</a></li>
-                <li><a href="/contact" className="hover:text-primary-foreground">{t('footer.contact_us')}</a></li>
-                <li><a href="/faq" className="hover:text-primary-foreground">{t('footer.faq')}</a></li>
+              <h4 className="font-semibold mb-4">Support</h4>
+              <ul className="space-y-2 text-sm text-gray-300">
+                <li><a href="/help" className="hover:text-white">Help Center</a></li>
+                <li><a href="/contact" className="hover:text-white">Contact Us</a></li>
+                <li><a href="/faq" className="hover:text-white">FAQ</a></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">{t('footer.access')}</h4>
-              <ul className="space-y-2 text-sm text-primary-foreground/80">
-                <li><a href="/public-schemes" className="hover:text-primary-foreground">{t('footer.public_schemes')}</a></li>
-                <li><a href="/manager/login" className="hover:text-primary-foreground">{t('footer.manager_login')}</a></li>
-                <li className="text-xs opacity-75">{t('footer.available_languages')}</li>
+              <h4 className="font-semibold mb-4">Access</h4>
+              <ul className="space-y-2 text-sm text-gray-300">
+                <li><a href="/schemes" className="hover:text-white">{t('programs.all')}</a></li>
+                <li><a href="/manager/login" className="hover:text-white">Manager Login</a></li>
+                <li className="text-xs opacity-75">{t('language.select')}: EN | हिन्दी | ગુજરાતી</li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-primary-foreground/20 mt-8 pt-8 text-center text-sm text-primary-foreground/80">
-            © 2024 GRAMSEVA - Government of India. {t('footer.rights_reserved')}
+          <div className="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-400">
+            © 2024 {t('brand.name')} - Digital India Initiative. All rights reserved.
           </div>
         </div>
       </footer>

@@ -237,7 +237,7 @@ const Profile = () => {
           <div>
             <h1 className="text-2xl font-bold tracking-tight">{t('profile.title')}</h1>
             <p className="text-muted-foreground">
-              {t('profile.manage')}
+              {t('profile.subtitle')}
             </p>
           </div>
           {isEditing ? (
@@ -355,7 +355,7 @@ const Profile = () => {
                     )}
                     
                     <div className="space-y-2">
-                      <Label htmlFor="name">{t('profile.user_name')}</Label>
+                      <Label htmlFor="name">{t('profile.fields.name')}</Label>
                       {isEditing ? (
                         <Input
                           id="name"
@@ -363,7 +363,7 @@ const Profile = () => {
                           value={editableData.name}
                           onChange={handleInputChange}
                           disabled={!isEditing}
-                          placeholder={t('profile.user_name')}
+                          placeholder={t('profile.fields.name')}
                         />
                       ) : (
                         <div className="p-2 border rounded-md bg-muted/50">
@@ -372,7 +372,7 @@ const Profile = () => {
                       )}
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="email">{t('profile.email')}</Label>
+                      <Label htmlFor="email">{t('profile.fields.email')}</Label>
                       {isEditing ? (
                         <Input
                           id="email"
@@ -381,7 +381,7 @@ const Profile = () => {
                           value={editableData.email}
                           onChange={handleInputChange}
                           disabled={!isEditing}
-                          placeholder={t('profile.email')}
+                          placeholder={t('profile.fields.email')}
                         />
                       ) : (
                         <div className="p-2 border rounded-md bg-muted/50">

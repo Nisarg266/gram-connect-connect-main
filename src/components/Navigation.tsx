@@ -109,10 +109,12 @@ export const Navigation: React.FC<NavigationProps> = ({ userRole = 'citizen', is
         <div className="container flex flex-wrap items-center justify-between h-auto min-h-16 py-2 gap-y-2">
           {/* Logo & Title */}
           <div className="flex items-center space-x-2 sm:space-x-3 flex-shrink-0 min-w-0">
-            <img src={govLogo} alt="Government Logo" className="h-8 w-8 sm:h-10 sm:w-10 rounded-lg object-contain" />
+            <div className="h-10 w-10 sm:h-12 sm:w-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center shadow-lg">
+              <span className="text-white font-bold text-lg sm:text-xl">G</span>
+            </div>
             <div className="flex flex-col justify-center ml-2 sm:ml-3 mr-4 sm:mr-8 min-w-0">
-              <h1 className="text-base sm:text-xl font-bold text-foreground whitespace-nowrap truncate max-w-[120px] sm:max-w-none lg:max-w-[300px] xl:max-w-[400px] 2xl:max-w-[600px]">Schemes by Government</h1>
-              <p className="text-[10px] sm:text-xs text-muted-foreground whitespace-nowrap truncate max-w-[120px] sm:max-w-none lg:max-w-[300px] xl:max-w-[400px] 2xl:max-w-[600px]">{t('app.subtitle')}</p>
+              <h1 className="text-base sm:text-xl font-bold text-foreground whitespace-nowrap truncate max-w-[120px] sm:max-w-none lg:max-w-[300px] xl:max-w-[400px] 2xl:max-w-[600px]">{t('brand.name')}</h1>
+              <p className="text-[10px] sm:text-xs text-muted-foreground whitespace-nowrap truncate max-w-[120px] sm:max-w-none lg:max-w-[300px] xl:max-w-[400px] 2xl:max-w-[600px]">{t('brand.tagline')}</p>
             </div>
           </div>
 
@@ -140,47 +142,58 @@ export const Navigation: React.FC<NavigationProps> = ({ userRole = 'citizen', is
 
           {/* Right Section */}
           <div className="flex items-center space-x-2 sm:space-x-4 flex-shrink-0">
-            {isOnline ? (
-              <Badge variant="outline" className="border-eligible text-eligible">
+                        {isOnline ? (
+              <Badge variant="outline" className="border-green-200 text-green-700 bg-green-50">
                 <Wifi className="h-3 w-3 mr-1" />
                 {t('status.online')}
               </Badge>
             ) : (
-              <Badge variant="outline" className="border-warning text-warning">
+              <Badge variant="outline" className="border-red-200 text-red-700 bg-red-50">
                 <WifiOff className="h-3 w-3 mr-1" />
                 {t('status.offline')}
               </Badge>
             )}
 
             {/* Language Selector */}
-            <Select value={language} onValueChange={(value: 'en' | 'hi' | 'gu') => setLanguage(value)}>
-              <SelectTrigger className="w-24 sm:w-35 h-8 sm:h-9 text-xs sm:text-sm">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="en">ENGLISH</SelectItem>
-                <SelectItem value="hi">हिन्दी</SelectItem>
-                <SelectItem value="gu">ગુજરાતી</SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="flex items-center space-x-1">
+              <Select value={language} onValueChange={(value: 'en' | 'hi' | 'gu') => setLanguage(value)}>
+                <SelectTrigger className="w-20 sm:w-28 h-8 sm:h-9 text-xs sm:text-sm border-gray-200 hover:border-blue-300 focus:border-blue-500">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="en" className="flex items-center gap-2">
+                    <span className="text-sm">🇺🇸</span>
+                    <span>EN</span>
+                  </SelectItem>
+                  <SelectItem value="hi" className="flex items-center gap-2">
+                    <span className="text-sm">🇮🇳</span>
+                    <span>हिन्दी</span>
+                  </SelectItem>
+                  <SelectItem value="gu" className="flex items-center gap-2">
+                    <span className="text-sm">🇮🇳</span>
+                    <span>ગુજરાતી</span>
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
 
             {/* Notifications */}
-            <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-9 sm:w-9 relative">
+            <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-9 sm:w-9 relative hover:bg-blue-50">
               <Bell className="h-4 w-4" />
-              <Badge className="absolute -top-1 -right-1 h-4 w-4 sm:h-5 sm:w-5 text-[10px] sm:text-xs bg-accent">
+              <Badge className="absolute -top-1 -right-1 h-4 w-4 sm:h-5 sm:w-5 text-[10px] sm:text-xs bg-blue-600 hover:bg-blue-700">
                 3
               </Badge>
             </Button>
 
             {/* User Avatar */}
             <div className="flex items-center space-x-2 min-w-0">
-              <Avatar className="h-8 w-8 flex-shrink-0">
-                <AvatarFallback className="font-medium">
+              <Avatar className="h-8 w-8 flex-shrink-0 border-2 border-blue-100">
+                <AvatarFallback className="font-medium bg-gradient-to-br from-blue-500 to-purple-600 text-white">
                   {(userName || 'U').charAt(0).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
               <span 
-                className="hidden sm:inline text-sm font-medium truncate max-w-[120px]"
+                className="hidden sm:inline text-sm font-medium truncate max-w-[120px] text-gray-700"
                 title={userName || 'User'}
               >
                 {userName || 'User'}

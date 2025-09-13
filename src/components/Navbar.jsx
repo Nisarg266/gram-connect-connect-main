@@ -38,7 +38,15 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full bg-white border-b shadow-sm">
       <nav className="container mx-auto flex items-center justify-between h-16 px-4">
         {/* Logo/Brand */}
-        <div className="font-bold text-lg text-blue-700">GramConnect</div>
+        <div className="flex items-center space-x-3">
+          <div className="h-10 w-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center shadow-lg">
+            <span className="text-white font-bold text-lg">G</span>
+          </div>
+          <div className="flex flex-col">
+            <div className="font-bold text-lg text-blue-700">{t('brand.name')}</div>
+            <div className="text-xs text-gray-600">{t('brand.tagline')}</div>
+          </div>
+        </div>
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-4">
