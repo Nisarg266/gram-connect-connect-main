@@ -3,14 +3,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { governmentSchemes, getAllCategories } from '@/data/governmentSchemes';
 import { Search, Filter, Star } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import farmerPensionImage from '@/assets/scheme-farmer-pension.jpg';
-import scholarshipImage from '@/assets/scheme-scholarship.jpg';
-import healthcareImage from '@/assets/scheme-healthcare.jpg';
 gsap.registerPlugin(ScrollTrigger);
 
 export const SchemeSection: React.FC = () => {
@@ -18,6 +16,25 @@ export const SchemeSection: React.FC = () => {
   const headerRef = useRef(null);
   const summaryRef = useRef(null);
   const cardsRef = useRef(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [displayCount, setDisplayCount] = useState(6);
+
+  // Get filtered schemes
+  const filteredSchemes = governmentSchemes.filter(scheme => {
+    const matchesSearch = searchTerm === '' || 
+      scheme.title.en.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      scheme.description.en.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesCategory = selectedCategory === 'all' || scheme.category === selectedCategory;
+    return matchesSearch && matchesCategory;
+  }).slice(0, displayCount);
+
+  // Calculate eligibility stats
+  const eligibilityStats = {
+    eligible: governmentSchemes.filter(s => s.eligibilityStatus === 'eligible').length,
+    partial: governmentSchemes.filter(s => s.eligibilityStatus === 'partially-eligible').length,
+    notEligible: governmentSchemes.filter(s => s.eligibilityStatus === 'not-eligible').length
+  };
   useGSAP(() => {
     // Header animation
     if (headerRef.current) {
@@ -76,49 +93,7 @@ export const SchemeSection: React.FC = () => {
   }, []);
 
   const { t } = useLanguage();
-
-  // Mock scheme data with eligibility
-  const schemes = [
-    {
-      id: 'farmer-pension',
-      title: t('scheme.farmer_pension.title'),
-      description: t('scheme.farmer_pension.desc'),
-      benefit: t('scheme.farmer_pension.benefit'),
-      category: 'Agriculture',
-      eligibilityStatus: 'eligible' as const,
-      eligibilityReasons: [
-        t('eligibility.age_requirement'),
-        t('eligibility.income_limit')
-      ],
-      imageUrl: farmerPensionImage,
-    },
-    {
-      id: 'scholarship',
-      title: t('scheme.scholarship.title'),
-      description: t('scheme.scholarship.desc'),
-      benefit: t('scheme.scholarship.benefit'),
-      category: 'Education',
-      eligibilityStatus: 'partially-eligible' as const,
-      eligibilityReasons: [
-        t('eligibility.education_requirement'),
-        'Family income verification pending'
-      ],
-      imageUrl: scholarshipImage,
-    },
-    {
-      id: 'healthcare',
-      title: t('scheme.healthcare.title'),
-      description: t('scheme.healthcare.desc'),
-      benefit: t('scheme.healthcare.benefit'),
-      category: 'Health',
-      eligibilityStatus: 'not-eligible' as const,
-      eligibilityReasons: [
-        'Already enrolled in another health scheme',
-        'Income exceeds eligibility limit'
-      ],
-      imageUrl: healthcareImage,
-    },
-  ];
+  const categories = getAllCategories();
 
   return (
   <section className="py-16 px-4" ref={container}>
@@ -144,19 +119,19 @@ export const SchemeSection: React.FC = () => {
             <Input 
               placeholder={t('common.search')}
               className="pl-10 h-12"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <Select>
+          <Select value={selectedCategory} onValueChange={setSelectedCategory}>
             <SelectTrigger className="w-full sm:w-48 h-12">
               <SelectValue placeholder={t('programs.categories')} />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Categories</SelectItem>
-              <SelectItem value="agriculture">Agriculture</SelectItem>
-              <SelectItem value="education">Education</SelectItem>
-              <SelectItem value="health">Health</SelectItem>
-              <SelectItem value="employment">Employment</SelectItem>
-              <SelectItem value="housing">Housing</SelectItem>
+              {categories.map(category => (
+                <SelectItem key={category} value={category}>{category}</SelectItem>
+              ))}
             </SelectContent>
           </Select>
           <Button variant="outline" className="h-12 px-6">
@@ -168,34 +143,54 @@ export const SchemeSection: React.FC = () => {
         {/* Eligibility Summary */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 max-w-4xl mx-auto" ref={summaryRef}>
           <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
-            <div className="text-2xl font-bold text-green-600 mb-1">2</div>
+            <div className="text-2xl font-bold text-green-600 mb-1">{eligibilityStats.eligible}</div>
             <div className="text-sm text-green-600">{t('program.status.eligible')}</div>
           </div>
           <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-center">
-            <div className="text-2xl font-bold text-yellow-600 mb-1">1</div>
+            <div className="text-2xl font-bold text-yellow-600 mb-1">{eligibilityStats.partial}</div>
             <div className="text-sm text-yellow-600">{t('program.status.partial')}</div>
           </div>
           <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
-            <div className="text-2xl font-bold text-red-600 mb-1">1</div>
+            <div className="text-2xl font-bold text-red-600 mb-1">{eligibilityStats.notEligible}</div>
             <div className="text-sm text-red-600">{t('program.status.not_eligible')}</div>
           </div>
         </div>
 
         {/* Scheme Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12" ref={cardsRef}>
-          {schemes.map((scheme) => (
+          {filteredSchemes.map((scheme) => (
             <SchemeCard
               key={scheme.id}
-              {...scheme}
+              id={scheme.id}
+              title={scheme.title.en}
+              description={scheme.description.en}
+              benefit={scheme.benefit}
+              category={scheme.category}
+              eligibilityStatus={scheme.eligibilityStatus}
+              eligibilityReasons={scheme.eligibilityReasons}
+              imageUrl={scheme.imageUrl}
               className="scheme-card hover:scale-105 transition-transform duration-300"
             />
           ))}
         </div>
 
+        {/* Load More Button */}
+        {filteredSchemes.length === displayCount && displayCount < governmentSchemes.length && (
+          <div className="text-center mb-8">
+            <Button 
+              variant="outline" 
+              onClick={() => setDisplayCount(prev => prev + 6)}
+              className="bg-blue-50 hover:bg-blue-100 border-blue-200"
+            >
+              Load More Programs
+            </Button>
+          </div>
+        )}
+
         {/* View All Button */}
         <div className="text-center">
           <Button size="lg" variant="outline" onClick={() => window.location.href = '/schemes'}>
-            View All {schemes.length + 97} Programs
+            View All {governmentSchemes.length} Programs
           </Button>
         </div>
       </div>
