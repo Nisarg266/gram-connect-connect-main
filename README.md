@@ -1,40 +1,96 @@
-# GRAMSEVA-2.0
-Hackathon 
+# Gram Connect - Government Schemes Management System
+
+A modern web application for managing government schemes, applications, and grievances with a focus on user-friendly interface and multilingual support.
+
+## Features
+
+- **Public Schemes Display** - Browse available government schemes
+- **User Profile Management** - Enhanced profile page with image upload
+- **Grievance Submission and Tracking** - Submit and track complaint status
+- **Application Management** - Apply for schemes and track applications
+- **Manager Dashboard** - Administrative interface for managers
+- **Multilingual Support** - Support for multiple languages
+- **Responsive Design** - Works on all devices
+
+## Technology Stack
+
+- **Frontend**: React with TypeScript
+- **Build Tool**: Vite
+- **UI Library**: Custom components with Tailwind CSS
+- **State Management**: React Context API and Custom Hooks
+- **Backend Integration**: Supabase
+- **Icons**: Lucide React
+- **Animation**: GSAP (GreenSock Animation Platform)
+- **Styling**: Tailwind CSS
+
+## Recent Updates
+
+- ✅ Enhanced profile page with image upload functionality
+- ✅ Multiple upload options (camera button and drag & drop)
+- ✅ Image validation and error handling
+- ✅ Real-time preview and image management
+- ✅ Improved UI/UX with better responsive design
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v14 or higher)
+- npm or yarn package manager
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/Nisarg266/gram-connect-connect-main.git
+cd gram-connect-connect-main
 ```
 
-**Edit a file directly in GitHub**
+2. Install dependencies:
+```bash
+npm install
+```
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+3. Start the development server:
+```bash
+npm run dev
+```
 
-**Use GitHub Codespaces**
+4. Open your browser and navigate to `http://localhost:5173`
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Build for Production
 
-## What technologies are used for this project?
+```bash
+npm run build
+```
 
-This project is built with:
+## Project Structure
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```
+src/
+├── components/
+│   ├── ui/           # Reusable UI components
+│   └── ...           # Page-level components
+├── contexts/         # React Context providers
+├── hooks/           # Custom React hooks
+├── integrations/    # External service integrations
+├── lib/             # Utility functions
+├── pages/           # Route components
+└── ...
+```
 
-## How can I deploy this project?
+## Contributing
 
-Simply open [Lovable](https://lovable.dev/projects/0397e9f4-b333-42c4-b128-7a9c3c36d708) and click on Share -> Publish.
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-## Can I connect a custom domain to my Lovable project?
+## License
 
-Yes, you can!
+This project is licensed under the MIT License - see the LICENSE file for details.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## Contact
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
->>>>>>> 8e3933e (Initial push from local project)
+Project Link: [https://github.com/Nisarg266/gram-connect-connect-main](https://github.com/Nisarg266/gram-connect-connect-main)
